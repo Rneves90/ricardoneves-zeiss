@@ -1,0 +1,68 @@
+.gitignore C:\Users\Ricardo\source\repos\zeiss\api_product_management\.gitignore
+# Build Results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.exe.config
+*.exe.manifest
+
+# Visual Studio Cache/Options
+.vs/
+.vscode/
+*.user
+*.userprefs
+*.sln.iml
+.idea/
+
+# ReSharper
+.resharper
+.resharper.user
+*.resharper
+*.resharper.user
+_ReSharper*/
+*/_ReSharper*/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+nuget.config.local
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+
+# Rider
+.idea/
+*.sln.iml
+*.rider/
+
+# Local environment files
+appsettings.local.json
+appsettings.*.local.json
+
+# Copilot Generated
+.copilot/
+.copilot-config/
+**/copilot-generated/
+.github/copilot/
+*.copilot
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+
+# node_modules (if applicable)
+node_modules/

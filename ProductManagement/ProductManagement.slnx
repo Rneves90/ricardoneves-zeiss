@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../ProductManagement.Application.Tests/ProductManagement.Application.Tests.csproj" Id="87adb403-715c-4d3d-bf9e-9d7017759e31" />
+  <Project Path="../ProductManagement.Application/ProductManagement.Application.csproj" Id="1ec7da70-3252-4024-9351-25272bfe955c" />
+  <Project Path="../ProductManagement.Domain/ProductManagement.Domain.csproj" Id="59fc676f-179d-4f78-9f8a-eea4f5499961" />
+  <Project Path="../ProductManagement.Infrastructure/ProductManagement.Infrastructure.csproj" Id="7776d77c-3874-4c0d-bfa1-cd63951d3f1b" />
+  <Project Path="ProductManagement.Api.csproj" />
+</Solution>
