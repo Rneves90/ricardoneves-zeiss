@@ -4,7 +4,7 @@ using ProductManagement.Infrastructure.Interfaces;
 
 namespace ProductManagement.Application.Products.Queries.GetProductsByName;
 
-public record GetProductsByNameQuery(string Name) : IRequest<IEnumerable<GetProductDto>>;
+public record GetProductsByNameQuery(string? Name, string ProductIdentifier) : IRequest<IEnumerable<GetProductDto>>;
 
 public class GetProductByNameQueryHandler : IRequestHandler<GetProductsByNameQuery, IEnumerable<GetProductDto>>
 {
@@ -21,7 +21,7 @@ public class GetProductByNameQueryHandler : IRequestHandler<GetProductsByNameQue
 
     public async Task<IEnumerable<GetProductDto>> Handle(GetProductsByNameQuery request, CancellationToken cancellationToken)
     {
-        var products = await _productRepository.GetProductsByNameAsync(request.Name);
+        var products = await _productRepository.SearchProductsAsync(request.Name, request.ProductIdentifier);
 
         if (products == null) return Enumerable.Empty<GetProductDto>();
 

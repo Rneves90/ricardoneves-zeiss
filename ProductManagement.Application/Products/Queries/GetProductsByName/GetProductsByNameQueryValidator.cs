@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using ProductManagement.Domain.Entities;
 
 namespace ProductManagement.Application.Products.Queries.GetProductsByName;
 
@@ -7,8 +6,8 @@ public class GetProductsByNameQueryValidator : AbstractValidator<GetProductsByNa
 {
     public GetProductsByNameQueryValidator()
     {
-        RuleFor(x => x.Name)
-            .NotEmpty()
-                .WithMessage($"{nameof(Product)} {nameof(GetProductsByNameQuery.Name)} must be provided");
+        RuleFor(x => x)
+            .Must(x => !string.IsNullOrWhiteSpace(x.Name) || !string.IsNullOrWhiteSpace(x.ProductIdentifier))
+            .WithMessage($"At least one search criteria must be provided: {nameof(GetProductsByNameQuery.Name)} or {nameof(GetProductsByNameQuery.ProductIdentifier)}");
     }
 }

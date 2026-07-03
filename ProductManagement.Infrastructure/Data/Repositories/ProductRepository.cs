@@ -10,9 +10,17 @@ public class ProductRepository : Repository<Product>, IProductRepository
     {
     }
 
-    public async Task<IEnumerable<Product>> GetProductsByNameAsync(string name)
+    public async Task<IEnumerable<Product>> SearchProductsAsync(string? name = null, string? productIdentifier = null)
     {
-        return await _context.Products.Where(p => p.Name.Contains(name)).ToListAsync();
+        var query = _context.Products.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(name))
+            query = query.Where(p => p.Name.Contains(name));
+
+        if (!string.IsNullOrWhiteSpace(productIdentifier))
+            query = query.Where(p => p.ProductIdentifier == productIdentifier);
+
+        return await query.ToListAsync();
     }
 
     public async Task<IEnumerable<Product>> GetProductsByStockLevelAsync(int stockMin, int stockMax)

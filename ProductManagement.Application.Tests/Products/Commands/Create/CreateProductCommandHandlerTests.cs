@@ -2,7 +2,9 @@
 using System.Threading;
 using System.Threading.Tasks;
 using AutoMapper;
+using Castle.Core.Logging;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using ProductManagement.Application.Products.Commands.Create;
 using ProductManagement.Domain.Entities;
@@ -25,6 +27,7 @@ public class CreateProductCommandHandlerTests
     private readonly Mock<IRepository<Product>> _productRepositoryMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
     private readonly Mock<IProductIdentifierGenerator> _productIdentifierGeneratorMock;
+    private readonly Mock<ILogger<CreateProductCommandHandler>> _loggerMock;
     private readonly CreateProductCommandHandler _handler;
 
     public CreateProductCommandHandlerTests()
@@ -34,13 +37,15 @@ public class CreateProductCommandHandlerTests
         _productRepositoryMock = new Mock<IRepository<Product>>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();
         _productIdentifierGeneratorMock = new Mock<IProductIdentifierGenerator>();
+        _loggerMock = new Mock<ILogger<CreateProductCommandHandler>>();
 
         // Create handler with mocked dependencies
         _handler = new CreateProductCommandHandler(
             _mapperMock.Object,
             _productRepositoryMock.Object,
             _unitOfWorkMock.Object,
-            _productIdentifierGeneratorMock.Object);
+            _productIdentifierGeneratorMock.Object,
+            _loggerMock.Object);
     }
 
     // === HELPER METHODS ===

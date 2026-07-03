@@ -92,9 +92,9 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("search")]
-    public async Task<ActionResult<IEnumerable<GetProductDto>>> GetProductByName([FromQuery] string name)
+    public async Task<ActionResult<IEnumerable<GetProductDto>>> GetProductByName([FromQuery] string? name, [FromQuery] string? productIdentifier)
     {
-        var query = new GetProductsByNameQuery(name);
+        var query = new GetProductsByNameQuery(name, productIdentifier);
         var result = await _mediator.Send(query);
         return Ok(result);
     }
