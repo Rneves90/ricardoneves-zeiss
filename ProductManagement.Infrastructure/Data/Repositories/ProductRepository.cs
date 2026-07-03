@@ -15,7 +15,7 @@ public class ProductRepository : Repository<Product>, IProductRepository
         var query = _context.Products.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(name))
-            query = query.Where(p => p.Name.Contains(name));
+            query = query.Where(p => p.Name!.Contains(name));
 
         if (!string.IsNullOrWhiteSpace(productIdentifier))
             query = query.Where(p => p.ProductIdentifier == productIdentifier);

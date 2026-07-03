@@ -2,16 +2,16 @@
 using MediatR;
 using ProductManagement.Infrastructure.Interfaces;
 
-namespace ProductManagement.Application.Products.Queries.GetProductsByName;
+namespace ProductManagement.Application.Products.Queries.SearchProducts;
 
-public record GetProductsByNameQuery(string? Name, string ProductIdentifier) : IRequest<IEnumerable<GetProductDto>>;
+public record SearchProductsQuery(string? Name, string? ProductIdentifier) : IRequest<IEnumerable<GetProductDto>>;
 
-public class GetProductByNameQueryHandler : IRequestHandler<GetProductsByNameQuery, IEnumerable<GetProductDto>>
+public class SearchProductsQueryHandler : IRequestHandler<SearchProductsQuery, IEnumerable<GetProductDto>>
 {
     private readonly IProductRepository _productRepository;
     private readonly IMapper _mapper;
 
-    public GetProductByNameQueryHandler(
+    public SearchProductsQueryHandler(
         IProductRepository productRepository,
         IMapper mapper)
     {
@@ -19,7 +19,7 @@ public class GetProductByNameQueryHandler : IRequestHandler<GetProductsByNameQue
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<GetProductDto>> Handle(GetProductsByNameQuery request, CancellationToken cancellationToken)
+    public async Task<IEnumerable<GetProductDto>> Handle(SearchProductsQuery request, CancellationToken cancellationToken)
     {
         var products = await _productRepository.SearchProductsAsync(request.Name, request.ProductIdentifier);
 

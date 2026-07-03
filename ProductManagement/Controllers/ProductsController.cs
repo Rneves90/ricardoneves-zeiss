@@ -8,7 +8,7 @@ using ProductManagement.Application.Products.Commands.Update;
 using ProductManagement.Application.Products.Queries;
 using ProductManagement.Application.Products.Queries.GetProductById;
 using ProductManagement.Application.Products.Queries.GetProducts;
-using ProductManagement.Application.Products.Queries.GetProductsByName;
+using ProductManagement.Application.Products.Queries.SearchProducts;
 using ProductManagement.Application.Products.Queries.GetProductsByStockLevel;
 
 namespace ProductManagement.Api.Controllers;
@@ -92,9 +92,9 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("search")]
-    public async Task<ActionResult<IEnumerable<GetProductDto>>> GetProductByName([FromQuery] string? name, [FromQuery] string? productIdentifier)
+    public async Task<ActionResult<IEnumerable<GetProductDto>>> SearchProducts([FromQuery] string? name, [FromQuery] string? productIdentifier)
     {
-        var query = new GetProductsByNameQuery(name, productIdentifier);
+        var query = new SearchProductsQuery(name, productIdentifier);
         var result = await _mediator.Send(query);
         return Ok(result);
     }
